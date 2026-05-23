@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard Dinas</title></head>
+<body>
+  <h1>Rekap Laporan Warga</h1>
+  <table border="1">
+    <tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Status</th></tr>
+    <% laporan.forEach(l => { %>
+    <tr>
+      <td><%= l.id %></td>
+      <td><%= l.judul %></td>
+      <td><%= l.kategori %></td>
+      <td><%= l.status %></td>
+    </tr>
+    <% }); %>
+  </table>
+</body>
+</html>

@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: lapor_db
+    volumes:
+      - lapor-db-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  lapor-auth:
+    build: ./lapor-auth
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASS: password
+      DB_NAME: lapor_db
+      JWT_SECRET: rahasia123
+    depends_on:
+      - mysql
+
+  lapor-api:
+    build: ./lapor-api
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASS: password
+      DB_NAME: lapor_db
+      JWT_SECRET: rahasia123
+      BUCKET_NAME: laporan-foto-bucket
+    depends_on:
+      - mysql
+      - lapor-auth
+
+  lapor-notif:
+    build: ./lapor-notif-service
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - lapor-api
+      - lapor-auth
+
+volumes:
+  lapor-db-data:
